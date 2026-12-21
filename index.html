@@ -378,8 +378,8 @@
       </div>
 
       <div class="flex justify-end">
-        <button onclick="switchTab('speaking')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
-          Continue to Speaking Practice <span>→</span>
+        <button onclick="switchTab('quiz')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
+          Continue to Comprehension Quiz <span>→</span>
         </button>
       </div>
     </section>
@@ -655,7 +655,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 5C: OPTIONAL SPEAKING PRACTICE (FLASHCARD PROMPTS + RECORD)   -->
+    <!-- SECTION 5C: OPTIONAL SPEAKING PRACTICE (8 PROMPTS + RECORD)           -->
     <!-- ===================================================================== -->
     <section id="section-speaking" class="tab-section hidden space-y-5">
       <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
@@ -766,29 +766,28 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 6: FINAL REPORT & PDF EXPORT                                  -->
+    <!-- SECTION 6: FINAL REPORT & PDF EXPORT (ALWAYS VISIBLE; LOCKED SHARE)   -->
     <!-- ===================================================================== -->
     <section id="section-summary" class="tab-section hidden space-y-6">
-      <div id="summary-locked-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200 text-center space-y-4">
-        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto">🔒</div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900">Complete All 3 Scored Exercises to Unlock Your Result</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-2 text-left">
-          <div id="status-card-quiz" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 1</p><p class="text-sm font-bold text-stone-800">Comprehension (15)</p></div>
-            <button onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold">Go</button>
+      <div id="summary-locked-card" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 text-center space-y-3">
+        <p class="text-xs sm:text-sm font-bold text-amber-900">🔒 Complete all 3 scored exercises below to unlock <strong>Share</strong> &amp; <strong>Save PDF</strong></p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">
+          <div id="status-card-quiz" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 1</p><p class="text-xs sm:text-sm font-bold text-stone-800">Comprehension (15)</p></div>
+            <button onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
-          <div id="status-card-structure" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 2</p><p class="text-sm font-bold text-stone-800">Structure (10)</p></div>
-            <button onclick="switchTab('structure')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold">Go</button>
+          <div id="status-card-structure" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 2</p><p class="text-xs sm:text-sm font-bold text-stone-800">Structure (10)</p></div>
+            <button onclick="switchTab('structure')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
-          <div id="status-card-verbs" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 3</p><p class="text-sm font-bold text-stone-800">Irregular Verbs (30)</p></div>
-            <button onclick="switchTab('verbs')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold">Go</button>
+          <div id="status-card-verbs" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 3</p><p class="text-xs sm:text-sm font-bold text-stone-800">Irregular Verbs (30)</p></div>
+            <button onclick="switchTab('verbs')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
         </div>
       </div>
 
-      <div id="summary-unlocked-card" class="hidden space-y-6">
+      <div id="summary-unlocked-card" class="space-y-6">
         <div id="printable-certificate" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-amber-300 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-amber-200 pb-6">
             <div>
@@ -843,10 +842,10 @@
         </div>
 
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-          <button onclick="shareOnWhatsAppAsPDF()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-md transition active:scale-95">
+          <button id="btn-share-whatsapp" onclick="shareOnWhatsAppAsPDF()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed">
             <span>Share on WhatsApp as PDF</span>
           </button>
-          <button onclick="savePDFToDevice()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-95">
+          <button id="btn-save-pdf" onclick="savePDFToDevice()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed">
             <span>📄</span>
             <span>Save as PDF on Device</span>
           </button>
@@ -893,36 +892,183 @@
     ];
 
     const WORD_DICTIONARY = {
-      "move": { id: "pindah", en: "To go to live in another place." },
+      "a": { id: "sebuah / seorang", en: "One single thing or person." },
+      "after": { id: "setelah", en: "Later than; following in time." },
+      "all": { id: "semua", en: "The whole number or amount of." },
+      "also": { id: "juga", en: "In addition; too." },
+      "am": { id: "adalah / berumur", en: "Present form of 'be' used with 'I'." },
+      "and": { id: "dan", en: "Used to connect words or sentences." },
+      "anyone": { id: "siapa pun", en: "Any person at all." },
+      "are": { id: "adalah / ada", en: "Present form of 'be' used with you/we/they." },
+      "at": { id: "di / pada", en: "Used to show a place or time." },
+      "bandung": { id: "Bandung", en: "A cool, green city in West Java, Indonesia." },
+      "because": { id: "karena", en: "For the reason that." },
+      "beginning": { id: "mulai", en: "Starting to do something." },
+      "best": { id: "terbaik", en: "Most good or favorite." },
+      "big": { id: "besar", en: "Large in size." },
+      "bigger": { id: "lebih besar", en: "Larger in size than something else." },
+      "born": { id: "dilahirkan", en: "Came into life." },
+      "break": { id: "istirahat", en: "A short rest period at school." },
+      "breaks": { id: "jam istirahat", en: "Short rest periods during school." },
+      "bring": { id: "membawa / mendatangkan", en: "To cause something to happen or arrive." },
+      "buildings": { id: "gedung-gedung", en: "Structures like offices, apartments, or schools." },
+      "busier": { id: "lebih ramai / sibuk", en: "More full of activity and people." },
+      "busy": { id: "sibuk / ramai", en: "Full of activity and movement." },
+      "but": { id: "tetapi", en: "Used to show a contrast." },
+      "can": { id: "bisa / dapat", en: "To be able to." },
+      "children": { id: "anak-anak", en: "Young boys and girls." },
+      "city": { id: "kota", en: "A large town where many people live." },
+      "class": { id: "kelas", en: "A group of students who learn together." },
+      "classroom": { id: "ruang kelas", en: "A room in a school where lessons happen." },
+      "complex": { id: "kompleks", en: "A group of houses or buildings in one area." },
+      "computer": { id: "komputer", en: "An electronic machine used for work and learning." },
+      "cool": { id: "sejuk", en: "Pleasantly cold; not hot." },
+      "day": { id: "hari", en: "A 24-hour period." },
+      "delicious": { id: "lezat", en: "Having a very good taste." },
+      "did": { id: "tidak (dalam 'did not')", en: "Past tense helper verb of 'do'." },
+      "different": { id: "berbeda", en: "Not the same." },
+      "during": { id: "selama", en: "Throughout a period of time." },
+      "each": { id: "masing-masing", en: "Every one of two or more." },
+      "easy": { id: "mudah", en: "Not difficult." },
+      "eating": { id: "makan", en: "Taking food into the mouth." },
+      "eleven": { id: "sebelas", en: "The number 11." },
+      "enjoy": { id: "menikmati", en: "To get pleasure from something." },
+      "especially": { id: "terutama", en: "More than usual or others." },
+      "everything": { id: "segalanya / semuanya", en: "All things." },
+      "exciting": { id: "menyenangkan / seru", en: "Making you feel happy and eager." },
+      "experiences": { id: "pengalaman-pengalaman", en: "Things that happen to you." },
+      "family": { id: "keluarga", en: "Parents and children living together." },
+      "father": { id: "ayah", en: "A male parent." },
+      "feels": { id: "terasa / merasa", en: "Gives a certain impression or feeling." },
+      "felt": { id: "merasa (lampau)", en: "Past tense (V2) of 'feel'." },
+      "field": { id: "lapangan", en: "An open area used for sports or play." },
+      "fifth": { id: "kelima", en: "Number 5 in order." },
+      "find": { id: "menemukan", en: "To locate or discover something." },
+      "first": { id: "pertama", en: "Before all others." },
+      "floors": { id: "lantai / tingkat", en: "Levels of a building." },
+      "friend": { id: "teman", en: "Someone you like and know well." },
+      "friends": { id: "teman-teman", en: "More than one friend." },
+      "friendships": { id: "persahabatan", en: "Relationships between friends." },
+      "gardens": { id: "taman / kebun", en: "Areas with flowers, plants, or trees." },
+      "girl": { id: "anak perempuan", en: "A young female person." },
+      "good": { id: "baik / bagus", en: "Of high quality or positive." },
+      "got": { id: "mendapatkan (lampau)", en: "Past tense (V2) of 'get'." },
+      "grade": { id: "kelas (tingkat sekolah)", en: "A year or level in school." },
+      "great": { id: "hebat / menyenangkan", en: "Very good or wonderful." },
+      "had": { id: "memiliki / harus (lampau)", en: "Past tense (V2) of 'have'." },
+      "has": { id: "memiliki", en: "Present form of 'have' for he/she/it." },
+      "helped": { id: "membantu (lampau)", en: "Past tense of 'help'; assisted." },
+      "her": { id: "miliknya / dia (perempuan)", en: "Belonging to a girl or woman." },
+      "here": { id: "di sini", en: "In this place." },
+      "hotter": { id: "lebih panas", en: "Having a higher temperature." },
+      "house": { id: "rumah", en: "A building where a family lives." },
+      "housing": { id: "perumahan", en: "Houses or homes grouped together." },
+      "however": { id: "namun / akan tetapi", en: "Used to introduce a contrasting idea." },
+      "i": { id: "saya / aku", en: "The person speaking." },
+      "in": { id: "di / di dalam", en: "Inside a place or time period." },
+      "introduced": { id: "memperkenalkan (lampau)", en: "Told someone another person's name." },
+      "invited": { id: "mengundang (lampau)", en: "Asked someone to come somewhere." },
+      "is": { id: "adalah", en: "Present form of 'be' for he/she/it." },
+      "it": { id: "itu / benda itu", en: "Refers to a thing or place." },
+      "jakarta": { id: "Jakarta", en: "The large capital city of Indonesia." },
+      "job": { id: "pekerjaan", en: "Work a person does to earn money." },
+      "kind": { id: "baik hati / ramah", en: "Friendly, helpful, and caring." },
+      "knew": { id: "mengenal / tahu (lampau)", en: "Past tense (V2) of 'know'." },
+      "know": { id: "mengenal / tahu", en: "To be familiar with someone or something." },
+      "large": { id: "luas / besar", en: "Big in size or area." },
+      "last": { id: "lalu / terakhir", en: "Most recent in time (e.g., last month)." },
+      "leave": { id: "meninggalkan", en: "To go away from a place." },
+      "library": { id: "perpustakaan", en: "A room or building full of books." },
+      "life": { id: "kehidupan", en: "The way a person lives." },
+      "lisa": { id: "Lisa", en: "The narrator of the story, an 11-year-old girl." },
+      "live": { id: "tinggal", en: "To have your home in a place." },
+      "lived": { id: "tinggal (lampau)", en: "Past tense of 'live'." },
+      "living": { id: "yang tinggal", en: "Residing or making a home somewhere." },
+      "loved": { id: "sangat menyukai / mencintai", en: "Past tense of 'love'." },
+      "lunch": { id: "makan siang", en: "A meal eaten in the middle of the day." },
+      "make": { id: "membuat / menciptakan", en: "To create or form something." },
+      "malls": { id: "pusat perbelanjaan / mal", en: "Large buildings with many shops." },
+      "many": { id: "banyak", en: "A large number of." },
+      "maya": { id: "Maya", en: "Lisa's new friendly classmate in Jakarta." },
+      "me": { id: "saya / aku", en: "Object form of 'I'." },
+      "memories": { id: "kenangan-kenangan", en: "Experiences that you remember." },
+      "miss": { id: "merindukan", en: "To feel sad because someone or something is far away." },
+      "month": { id: "bulan", en: "One of the twelve parts of a year." },
+      "morning": { id: "pagi", en: "The early part of the day." },
       "moved": { id: "pindah (lampau)", en: "Past tense of 'move' — went to live in another place." },
       "moving": { id: "pindah", en: "Going to live in another place." },
-      "leave": { id: "meninggalkan", en: "To go away from a place." },
+      "much": { id: "jauh / sangat", en: "To a great degree." },
+      "my": { id: "milik saya / -ku", en: "Belonging to me." },
+      "name": { id: "nama", en: "What someone is called." },
+      "named": { id: "bernama", en: "Called by the name of." },
+      "near": { id: "di dekat", en: "Close to a place." },
+      "nearby": { id: "di sekitar / dekat", en: "Not far away." },
       "neighborhood": { id: "lingkungan tempat tinggal", en: "An area where people live." },
-      "quiet": { id: "tenang", en: "Making little or no noise." },
-      "wonderful": { id: "menakjubkan / luar biasa", en: "Very good or enjoyable." },
-      "especially": { id: "terutama", en: "More than usual or others." },
-      "during": { id: "selama", en: "Throughout a period of time." },
-      "delicious": { id: "lezat", en: "Having a very good taste." },
-      "busy": { id: "sibuk / ramai", en: "Full of activity." },
-      "busier": { id: "lebih ramai / sibuk", en: "More full of activity." },
-      "traffic": { id: "lalu lintas", en: "Vehicles moving on roads." },
-      "housing": { id: "perumahan", en: "Houses or homes as a group." },
-      "complex": { id: "kompleks", en: "A group of buildings or houses in one area." },
-      "nearby": { id: "di dekat", en: "Not far away." },
       "nervous": { id: "gugup", en: "Worried or afraid about something." },
-      "welcomed": { id: "menyambut (lampau)", en: "Greeted someone kindly." },
-      "introduced": { id: "memperkenalkan (lampau)", en: "Told someone another person's name." },
-      "shared": { id: "berbagi (lampau)", en: "Used or had something together." },
-      "invited": { id: "mengundang (lampau)", en: "Asked someone to come somewhere." },
-      "experiences": { id: "pengalaman-pengalaman", en: "Things that happen to you." },
-      "memories": { id: "kenangan-kenangan", en: "Experiences you remember." },
-      "felt": { id: "merasa (lampau)", en: "Past tense (V2) of 'feel'." },
-      "got": { id: "mendapatkan (lampau)", en: "Past tense (V2) of 'get'." },
-      "went": { id: "pergi (lampau)", en: "Past tense (V2) of 'go'." },
-      "knew": { id: "mengenal / tahu (lampau)", en: "Past tense (V2) of 'know'." },
+      "new": { id: "baru", en: "Recently made, joined, or visited." },
+      "next": { id: "di sebelah / berikutnya", en: "Beside someone (next to)." },
+      "noodles": { id: "mie", en: "Long, thin strips of pasta or food." },
+      "not": { id: "tidak", en: "Used to make a sentence negative." },
+      "now": { id: "sekarang", en: "At the present time." },
+      "often": { id: "sering", en: "Many times." },
+      "old": { id: "lama / berumur", en: "From an earlier time; or having a certain age." },
+      "on": { id: "pada / di", en: "Used for specific days (on my first day)." },
+      "one": { id: "satu / yang itu", en: "The number 1; or referring to a previous noun." },
+      "other": { id: "lain", en: "In 'each other': one another." },
+      "our": { id: "milik kami / kita", en: "Belonging to us." },
+      "places": { id: "tempat-tempat", en: "Locations, towns, or cities." },
+      "play": { id: "bermain", en: "To have fun doing games or activities." },
+      "played": { id: "bermain (lampau)", en: "Past tense of 'play'." },
+      "quiet": { id: "tenang", en: "Making little or no noise." },
+      "rina": { id: "Rina", en: "Lisa's best friend in Bandung." },
+      "roads": { id: "jalan raya", en: "Wide paths for cars and vehicles." },
+      "room": { id: "ruangan", en: "A space inside a building." },
+      "sad": { id: "sedih", en: "Feeling unhappy." },
+      "same": { id: "sama", en: "Identical; not different." },
       "sat": { id: "duduk (lampau)", en: "Past tense (V2) of 'sit'." },
-      "had": { id: "memiliki / mengalami (lampau)", en: "Past tense (V2) of 'have'." },
-      "bring": { id: "membawa / mendatangkan", en: "To cause something to happen or arrive." }
+      "school": { id: "sekolah", en: "A place where children learn." },
+      "shared": { id: "berbagi (lampau)", en: "Used or had something together." },
+      "shopping": { id: "berbelanja", en: "Buying things at stores." },
+      "small": { id: "kecil", en: "Not large in size." },
+      "snacks": { id: "camilan / jajanan", en: "Small amounts of food eaten between meals." },
+      "sometimes": { id: "kadang-kadang", en: "On some occasions, not always." },
+      "sports": { id: "olahraga", en: "Physical games and activities." },
+      "still": { id: "masih", en: "Continuing until now." },
+      "students": { id: "siswa / murid-murid", en: "Children who study at school." },
+      "studied": { id: "belajar (lampau)", en: "Past tense of 'study'." },
+      "talked": { id: "berbicara / mengobrol", en: "Past tense of 'talk'." },
+      "tall": { id: "tinggi", en: "Having great height." },
+      "teacher": { id: "guru", en: "A person who teaches students." },
+      "teachers": { id: "guru-guru", en: "More than one teacher." },
+      "terrible": { id: "sangat buruk / macet parah", en: "Very bad or unpleasant." },
+      "than": { id: "daripada", en: "Used to compare two things." },
+      "that": { id: "itu / bahwa", en: "Used to introduce a fact or point to something." },
+      "the": { id: "itu (kata sandang)", en: "Used before a specific noun." },
+      "there": { id: "di sana", en: "In or at that place." },
+      "think": { id: "berpikir / mengira", en: "To have an opinion or belief." },
+      "three": { id: "tiga", en: "The number 3." },
+      "time": { id: "waktu", en: "In 'a great time': an enjoyable experience." },
+      "to": { id: "ke / untuk", en: "Showing direction, purpose, or infinitive verb." },
+      "together": { id: "bersama-sama", en: "With each other." },
+      "too": { id: "juga", en: "As well; also." },
+      "traffic": { id: "lalu lintas", en: "Vehicles moving on roads." },
+      "trees": { id: "pohon-pohon", en: "Tall plants with trunks and leaves." },
+      "usually": { id: "biasanya", en: "Most of the time." },
+      "very": { id: "sangat", en: "To a high degree." },
+      "walked": { id: "berjalan (lampau)", en: "Past tense of 'walk'." },
+      "warm": { id: "hangat", en: "Comfortably hot." },
+      "warmly": { id: "dengan hangat / ramah", en: "In a friendly and kind way." },
+      "was": { id: "adalah / berada (lampau)", en: "Past tense of 'am' and 'is'." },
+      "we": { id: "kami / kita", en: "Me and other people." },
+      "weather": { id: "cuaca", en: "The condition of the air outside (hot, cool, rainy)." },
+      "welcomed": { id: "menyambut (lampau)", en: "Greeted someone kindly." },
+      "went": { id: "pergi (lampau)", en: "Past tense (V2) of 'go'." },
+      "were": { id: "adalah / berada (lampau)", en: "Past tense of 'are'." },
+      "will": { id: "akan", en: "Used to talk about the future." },
+      "with": { id: "dengan", en: "Together with someone or something." },
+      "wonderful": { id: "menakjubkan / luar biasa", en: "Very good or enjoyable." },
+      "years": { id: "tahun", en: "Periods of 12 months." },
+      "yesterday": { id: "kemarin", en: "The day before today." }
     };
 
     const FLASHCARDS_DATA = [
@@ -979,7 +1125,6 @@
       { before: "Yesterday, they ", after: " a great time playing together.", answer: "had", hint: "Past simple (V2) of 'have'" }
     ];
 
-    // Randomized Word Bank (not in question order)
     const STRUCTURE_WORD_BANK = [
       "traffic", "introduced", "moved", "nervous", "had",
       "born", "quiet", "sat", "felt", "got"
@@ -1017,7 +1162,7 @@
       { v1: "Think", indo: "Berpikir", v2: "thought" },
       { v1: "Write", indo: "Menulis", v2: "wrote" }
     ];
-    // Randomized V2 Verb Bank (shuffled, not alphabetical) with 2 extra distractor verbs (32 total)
+
     const SHUFFLED_V2_BANK = [
       "saw", "wrote", "became", "felt", "took", "read",
       "met", "spoke", "gave", "was/were", "ate", "bought",
@@ -1114,6 +1259,8 @@
     };
 
     const STORAGE_KEY = "my_new_school_session_v1";
+    const TAB_SESSION_KEY = "my_new_school_tab_active";
+    const GOOGLE_SCRIPT_URL = ""; // Paste your Google Apps Script Web App URL here
 
     function saveSession() {
       try {
@@ -1188,24 +1335,57 @@
         renderVerbs();
         renderSpeakingPrompt();
 
+        if (state.quizSubmitted) {
+          document.getElementById("quiz-score-text").textContent = state.quizScore + " / 15 (" + Math.round((state.quizScore / 15) * 100) + "%)";
+          document.getElementById("quiz-score-banner").classList.remove("hidden");
+          document.getElementById("quiz-submit-btn").classList.add("hidden");
+          document.getElementById("quiz-edit-btn").classList.remove("hidden");
+          document.getElementById("badge-quiz").classList.remove("hidden");
+        }
+        if (state.structureSubmitted) {
+          document.getElementById("structure-score-text").textContent = state.structureScore + " / 10 (" + Math.round((state.structureScore / 10) * 100) + "%)";
+          document.getElementById("structure-score-banner").classList.remove("hidden");
+          document.getElementById("structure-submit-btn").classList.add("hidden");
+          document.getElementById("structure-edit-btn").classList.remove("hidden");
+          document.getElementById("badge-structure").classList.remove("hidden");
+        }
+        if (state.verbsSubmitted) {
+          document.getElementById("verbs-score-text").textContent = state.verbsScore + " / 30 (" + Math.round((state.verbsScore / 30) * 100) + "%)";
+          document.getElementById("verbs-score-banner").classList.remove("hidden");
+          document.getElementById("verbs-submit-btn").classList.add("hidden");
+          document.getElementById("verbs-edit-btn").classList.remove("hidden");
+          document.getElementById("badge-verbs").classList.remove("hidden");
+        }
         if (state.writingText) {
           const wBox = document.getElementById("writing-textarea");
           if (wBox) wBox.value = state.writingText;
-          handleWritingInput(state.writingText);
+          if (state.writingSubmitted) {
+            document.getElementById("writing-textarea").disabled = true;
+            document.getElementById("writing-submit-btn").classList.add("hidden");
+            document.getElementById("writing-edit-btn").classList.remove("hidden");
+            document.getElementById("badge-writing").classList.remove("hidden");
+            document.getElementById("writing-word-count-badge").textContent = state.writingWordCount + " / 80 words";
+            document.getElementById("writing-status-text").textContent = "✓ Writing submitted (" + state.writingWordCount + " words).";
+          } else {
+            handleWritingInput(state.writingText);
+          }
         }
 
         updateHeaderProgress();
 
+        const isTabActive = sessionStorage.getItem(TAB_SESSION_KEY) === "1";
         if (hasSession && state.studentName) {
           syncStudentName(state.studentName);
-          document.getElementById("cover-screen").classList.add("hidden");
-          document.getElementById("main-app-container").classList.remove("hidden");
-          switchTab(state.currentTab || "story");
+          if (isTabActive) {
+            document.getElementById("cover-screen").classList.add("hidden");
+            document.getElementById("main-app-container").classList.remove("hidden");
+            switchTab(state.currentTab || "story");
+          }
         }
       } catch (err) {
         console.error("Initialization error:", err);
       }
-    }
+    };
 
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
@@ -1251,19 +1431,12 @@
         return;
       }
       syncStudentName(nameVal);
+      sessionStorage.setItem(TAB_SESSION_KEY, "1");
       document.getElementById("cover-screen").classList.add("hidden");
       document.getElementById("main-app-container").classList.remove("hidden");
       saveSession();
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast("Welcome, " + nameVal + "! Tap any word to listen.", "success");
-    }
-
-    function returnToCover() {
-      stopSpeech();
-      closeWordPopover();
-      document.getElementById("main-app-container").classList.add("hidden");
-      document.getElementById("cover-screen").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     const TAB_LABELS = {
@@ -1411,7 +1584,7 @@
     function handleWordTap(rawWord, el) {
       document.querySelectorAll(".story-word.active-word").forEach(function (w) { w.classList.remove("active-word"); });
       el.classList.add("active-word");
-      const key = rawWord.toLowerCase();
+      const key = rawWord.toLowerCase().replace(/^'+|'+$/g, "");
       const entry = WORD_DICTIONARY[key] || { id: "kata dalam bacaan", en: "A word used in Lisa's story 'My New School'." };
       state.activePopoverWord = rawWord;
       state.activePopoverIndo = entry.id.split("/")[0].trim();
@@ -1758,9 +1931,6 @@
       handleWritingInput(state.writingText);
     }
 
-    // -----------------------------------------------------------------------
-    // SPEAKING PRACTICE (OPTIONAL)
-    // -----------------------------------------------------------------------
     function currentSpeakingPrompt() {
       return state.speakingPrompts[state.speakingIndex];
     }
@@ -1777,7 +1947,6 @@
 
       document.getElementById("speaking-question-text").textContent = prompt.question;
 
-      // Render hints
       const wordsEl = document.getElementById("speaking-hint-words");
       wordsEl.innerHTML = "";
       prompt.words.forEach(function (w) {
@@ -1798,7 +1967,6 @@
       document.getElementById("speaking-hints-box").classList.toggle("hidden", !state.speakingShowHints);
       document.getElementById("speaking-hint-label").textContent = state.speakingShowHints ? "Hide Suggestions & Starters" : "Show Suggestions & Starters";
 
-      // Load saved transcript & audio URL for this question
       const qKey = prompt.question;
       const transcriptBox = document.getElementById("speaking-transcript-box");
       transcriptBox.value = state.speakingAnswers[qKey] || "";
@@ -1883,7 +2051,6 @@
       const recDot = document.getElementById("speaking-record-dot");
       const qKey = currentSpeakingPrompt().question;
 
-      // Save current view right before requesting microphone
       saveSession();
 
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
@@ -1950,11 +2117,9 @@
         const errMsg = (err && err.message) ? err.message : "";
         let hint = "Please allow microphone permission, or type your answer below.";
         if (errName === "NotAllowedError" || errName === "SecurityError") {
-          hint = "Permission blocked (" + errName + "). Allow Microphone in Chrome AND macOS System Settings -> Privacy & Security -> Microphone.";
+          hint = "Permission blocked (" + errName + "). Allow Microphone in your browser settings.";
         } else if (errName === "NotFoundError") {
-          hint = "No microphone found (" + errName + "). Restart Chrome (Cmd + Q) or check Chrome's selected mic.";
-        } else if (errName === "NotReadableError") {
-          hint = "Microphone is busy or couldn't be read (" + errName + "). Try switching Chrome's mic and restarting Chrome.";
+          hint = "No microphone found (" + errName + ").";
         }
         statusMsg.textContent = "Could not access microphone: " + hint + (errMsg ? " [" + errMsg + "]" : "");
         showToast("Mic error: " + errName, "error");
@@ -2019,9 +2184,6 @@
       updateLockCard("status-card-quiz", state.quizSubmitted, state.quizScore + "/15");
       updateLockCard("status-card-structure", state.structureSubmitted, state.structureScore + "/10");
       updateLockCard("status-card-verbs", state.verbsSubmitted, state.verbsScore + "/30");
-      document.getElementById("summary-locked-card").classList.toggle("hidden", allDone);
-      document.getElementById("summary-unlocked-card").classList.toggle("hidden", !allDone);
-      if (!allDone) return;
 
       const total = state.quizScore + state.structureScore + state.verbsScore;
       const pct = Math.round((total / 55) * 100);
@@ -2035,15 +2197,30 @@
       document.getElementById("report-verbs-pct").textContent = Math.round((state.verbsScore / 30) * 100) + "%";
       document.getElementById("report-total-points").textContent = total + " / 55";
       document.getElementById("report-total-percent").textContent = pct + "%";
+
+      const waBtn = document.getElementById("btn-share-whatsapp");
+      const pdfBtn = document.getElementById("btn-save-pdf");
+      if (waBtn) {
+        waBtn.disabled = !allDone;
+        waBtn.className = allDone
+          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
+          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed";
+      }
+      if (pdfBtn) {
+        pdfBtn.disabled = !allDone;
+        pdfBtn.className = allDone
+          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
+          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed";
+      }
     }
 
     function updateLockCard(id, isDone, text) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.className = isDone ? "p-4 rounded-2xl border border-emerald-300 bg-emerald-50 flex items-center justify-between" : "p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between";
+      el.className = isDone ? "p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 flex items-center justify-between gap-2" : "p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2";
       const btn = el.querySelector("button");
       btn.textContent = isDone ? ("✓ " + text) : "Go";
-      btn.className = isDone ? "px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold" : "px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold";
+      btn.className = isDone ? "px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0" : "px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0";
     }
 
     function pdfSafe(str) {
@@ -2130,8 +2307,50 @@
       return doc;
     }
 
+    function sendResultsToGmail(actionName, pdfDoc) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      const total = state.quizScore + state.structureScore + state.verbsScore;
+      const pct = Math.round((total / 55) * 100);
+      const speakingSummary = SPEAKING_PROMPTS
+        .filter(function (p) { return (state.speakingAnswers[p.question] || "").trim().length > 0; })
+        .map(function (p, idx) {
+          return (idx + 1) + ". [" + p.type + "] " + p.question + "\nAnswer: " + state.speakingAnswers[p.question];
+        }).join("\n\n");
+
+      const safeName = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      let pdfBase64 = "";
+      if (pdfDoc && typeof pdfDoc.output === "function") {
+        try {
+          const dataUri = pdfDoc.output("datauristring");
+          pdfBase64 = dataUri.split(",")[1] || "";
+        } catch (e) {}
+      }
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          lessonTitle: STORY_TITLE,
+          action: actionName,
+          studentName: state.studentName || "Student",
+          quizScore: state.quizScore + "/15",
+          structureScore: state.structureScore + "/10",
+          verbsScore: state.verbsScore + "/30",
+          totalScore: total + "/55 (" + pct + "%)",
+          personalAnswers: "",
+          writingWordCount: state.writingSubmitted ? state.writingWordCount : 0,
+          writingText: state.writingSubmitted ? state.writingText : "",
+          speakingAnswers: speakingSummary,
+          pdfFileName: "My_New_School_Result_" + safeName + ".pdf",
+          pdfBase64: pdfBase64
+        })
+      }).catch(function () {});
+    }
+
     function savePDFToDevice() {
       const doc = buildPDFDocument();
+      sendResultsToGmail("Save PDF", doc);
       const name = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
       if (doc) { doc.save("My_New_School_Result_" + name + ".pdf"); showToast("PDF result saved!", "success"); }
       else window.print();
@@ -2141,7 +2360,11 @@
       const total = state.quizScore + state.structureScore + state.verbsScore;
       const pct = Math.round((total / 55) * 100);
       const summary = "*My New School - Result*\nStudent: *" + (state.studentName || "Student") + "*\nTotal: *" + total + "/55 (" + pct + "%)*";
-      savePDFToDevice();
+      const doc = buildPDFDocument();
+      sendResultsToGmail("Share WhatsApp", doc);
+      const name = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      if (doc) { doc.save("My_New_School_Result_" + name + ".pdf"); showToast("PDF result saved!", "success"); }
+      else window.print();
       window.open("https://wa.me/?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
     }
   </script>
